@@ -16,6 +16,7 @@ export function initProposal() {
   const company = $<HTMLInputElement>('[data-prop-company]')
   const sellerName = $<HTMLInputElement>('[data-prop-seller]')
   const disc = $<HTMLInputElement>('[data-disc]')
+  const discWrap = $('.disc')
   const discVal = $('[data-disc-val]')
   const discWarn = $('[data-disc-warn]')
 
@@ -29,9 +30,12 @@ export function initProposal() {
   modeBtns.forEach((b) =>
     b.addEventListener('click', () => {
       const mode = b.dataset.mode as Mode
-      const patch: { mode: Mode; path?: Path } = { mode }
+      const patch: { mode: Mode; path?: Path; discount?: number } = { mode }
       if (mode === 'combo') patch.path = 'A'
-      if (mode === 'direct') patch.path = 'B'
+      if (mode === 'direct') {
+        patch.path = 'B'
+        patch.discount = 0
+      }
       store.set(patch)
     })
   )
@@ -47,6 +51,7 @@ export function initProposal() {
     modeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.mode === s.mode))
     planBtns.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.plan) === s.plan))
     planSet.disabled = s.mode === 'ee'
+    discWrap.style.display = s.mode === 'direct' ? 'none' : ''
 
     const pctNow = Math.round(s.discount * 100)
     if (Number(disc.value) !== pctNow) disc.value = String(pctNow)
@@ -60,7 +65,7 @@ export function initProposal() {
 
     tLines.innerHTML = q.lines
       .map(
-        (l) => `<li><span>${l.label}<small>${l.sub}</small></span><b>${q.discount > 0 ? `<del>${brl(l.original)}</del>` : ''}${brl(l.value)}${l.suffix ?? ''}</b></li>`
+        (l) => `<li><span>${l.label}<small>${l.sub}</small></span><b>${l.original !== l.value ? `<del>${brl(l.original)}</del>` : ''}${brl(l.value)}${l.suffix ?? ''}</b></li>`
       )
       .join('')
     tTotalLabel.textContent = q.totalLabel
@@ -147,7 +152,7 @@ async function printProposal(q: Quote) {
           <table class="pp__lines"><tbody>
             ${q.lines
               .map(
-                (l) => `<tr><td>${esc(l.label)}<small>${esc(l.sub)}</small></td><td>${q.discount > 0 ? `<del>R$ ${money(l.original)}</del>` : ''}R$ ${money(l.value)}${l.suffix ?? ''}</td></tr>`
+                (l) => `<tr><td>${esc(l.label)}<small>${esc(l.sub)}</small></td><td>${l.original !== l.value ? `<del>R$ ${money(l.original)}</del>` : ''}R$ ${money(l.value)}${l.suffix ?? ''}</td></tr>`
               )
               .join('')}
           </tbody></table>

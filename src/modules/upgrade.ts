@@ -37,7 +37,7 @@ export function initUpgrade() {
   const rows = $$('li', barsEl)
 
   feeSteps.innerHTML = planList
-    .map((p) => `<li><span>${p.name}</span><span><b>${pct(p.feeOnCapTable)}</b><small>piso ${pct(p.feeOnCapFloor)}</small></span></li>`)
+    .map((p) => `<li><span>${p.name}</span><span><b>${pct(p.feeOnCapTable)}</b><small>valor final</small></span></li>`)
     .join('')
   const feeRows = $$('li', feeSteps)
 
@@ -60,8 +60,7 @@ export function initUpgrade() {
       $('.bars__f', li).textContent = factor(f)
     })
 
-    const seller = store.get().seller
-    const fee = at(planList.map((p) => (seller ? p.feeOnCapFloor : p.feeOnCapTable)), t)
+    const fee = at(planList.map((p) => p.feeOnCapTable), t)
     feeVal.textContent = fee.toFixed(1).replace('.', ',')
     feeArc.style.strokeDashoffset = String(ARC * (1 - fee / 50))
     feeRows.forEach((r, i) => r.classList.toggle('is-on', i === near))
@@ -130,7 +129,6 @@ export function initUpgrade() {
     }
   })
   store.on((s, prev) => {
-    if (s.seller !== prev.seller) render()
     if (s.plan !== prev.plan && entered && !dragging) tweenTo((s.plan - 1) / 2)
   }, false)
 }

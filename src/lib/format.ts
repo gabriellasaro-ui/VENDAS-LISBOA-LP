@@ -4,7 +4,7 @@ const brl0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 })
 /** 29857.14 → "29.857,14" */
 export const money = (n: number) => brl2.format(round2(n))
 
-/** 4500 → "4.500" · 7071.43 → "7.071,43" (sem centavos quando inteiro) */
+/** 3150 → "3.150" · 29857.14 → "29.857,14" (sem centavos quando inteiro) */
 export const moneySmart = (n: number) => (Number.isInteger(round2(n)) ? brl0.format(n) : money(n))
 
 export const brl = (n: number) => `R$ ${money(n)}`

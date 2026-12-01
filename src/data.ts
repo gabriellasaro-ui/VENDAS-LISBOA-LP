@@ -1,5 +1,5 @@
-// Todos os números vêm do Guia Comercial Lisboa & Co × V4 (1 out 2026).
-// Regra de preço: tabela = piso ÷ 0,70 · desconto máximo 30% = piso.
+// Valores da assessoria atualizados: preços mensais finais dos três planos.
+// A negociação de até 30% continua disponível para a Estruturação e o combo.
 
 export type PlanId = 1 | 2 | 3
 
@@ -24,7 +24,6 @@ export interface Plan {
   training: string | null
   intel: string
   feeOnCapTable: number
-  feeOnCapFloor: number
   comboEETable: number
   comboEEFloor: number
   comboDiscount: number
@@ -37,7 +36,7 @@ export const plans: Record<PlanId, Plan> = {
     cadence: 'Reunião mensal',
     cadenceShort: 'Mensal',
     tagline: 'Mídia paga e criativos contínuos.',
-    table: 4500,
+    table: 3150,
     floor: 3150,
     meetingsPerMonth: 1,
     mediaCap: 10000,
@@ -49,11 +48,10 @@ export const plans: Record<PlanId, Plan> = {
     social: null,
     training: null,
     intel: 'Relatório mensal',
-    feeOnCapTable: 45.0,
-    feeOnCapFloor: 31.5,
-    comboEETable: 25357.14,
+    feeOnCapTable: 31.5,
+    comboEETable: 26707.14,
     comboEEFloor: 17750,
-    comboDiscount: 15.07
+    comboDiscount: 10.55
   },
   2: {
     id: 2,
@@ -61,7 +59,7 @@ export const plans: Record<PlanId, Plan> = {
     cadence: 'Reunião quinzenal',
     cadenceShort: 'Quinzenal',
     tagline: 'Mais verba, direção editorial e time de vendas treinado.',
-    table: 7071.43,
+    table: 4950,
     floor: 4950,
     meetingsPerMonth: 2,
     mediaCap: 30000,
@@ -73,11 +71,10 @@ export const plans: Record<PlanId, Plan> = {
     social: 'Linha editorial',
     training: 'Treinamento comercial',
     intel: 'Relatório mensal',
-    feeOnCapTable: 23.6,
-    feeOnCapFloor: 16.5,
-    comboEETable: 22785.71,
+    feeOnCapTable: 16.5,
+    comboEETable: 24907.14,
     comboEEFloor: 15950,
-    comboDiscount: 23.68
+    comboDiscount: 16.58
   },
   3: {
     id: 3,
@@ -85,8 +82,8 @@ export const plans: Record<PlanId, Plan> = {
     cadence: 'Reunião semanal',
     cadenceShort: 'Semanal',
     tagline: 'Operação completa, redes gerenciadas e empresa treinada em IA.',
-    table: 9785.71,
-    floor: 6850,
+    table: 6750,
+    floor: 6750,
     meetingsPerMonth: 52 / 12,
     mediaCap: 50000,
     creatives: 48,
@@ -97,11 +94,10 @@ export const plans: Record<PlanId, Plan> = {
     social: '3 posts/semana',
     training: 'Comercial + IA',
     intel: 'Relatório + dashboard',
-    feeOnCapTable: 19.6,
-    feeOnCapFloor: 13.7,
-    comboEETable: 20071.43,
-    comboEEFloor: 14050,
-    comboDiscount: 32.78
+    feeOnCapTable: 13.5,
+    comboEETable: 23107.14,
+    comboEEFloor: 14150,
+    comboDiscount: 22.61
   }
 }
 
@@ -194,7 +190,7 @@ export const weeks: Week[] = [
 
 /** Fatores de escala sobre o Plano 1 (P1 = 1,0×). */
 export const scale = [
-  { key: 'price', label: 'Preço', f: [1, 1.57, 2.17] },
+  { key: 'price', label: 'Preço', f: [1, 1.57, 2.14] },
   { key: 'meet', label: 'Reuniões / mês', f: [1, 2, 4.33] },
   { key: 'media', label: 'Teto de mídia', f: [1, 3, 5] },
   { key: 'creative', label: 'Criativos', f: [1, 2, 4] },
