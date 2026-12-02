@@ -30,10 +30,12 @@ export function initCombo() {
     })
 
     pickWrap.style.setProperty('--i', String(s.plan - 1))
-    segEE.style.flexGrow = String(p.comboEETable)
+    const eeInCombo = ee.table - p.table
+    const comboDiscount = p.table / ee.table * 100
+    segEE.style.flexGrow = String(eeInCombo)
     segM1.style.flexGrow = String(p.table)
 
-    const target = { ee: p.comboEETable, m1: p.table, without: ee.table + p.table, save: p.table, off: p.comboDiscount }
+    const target = { ee: eeInCombo, m1: p.table, without: ee.table + p.table, save: p.table, off: comboDiscount }
     const paint = () => {
       eeVal.textContent = `R$ ${int(nums.ee)}`
       m1Val.textContent = `R$ ${int(nums.m1)}`
@@ -42,11 +44,11 @@ export function initCombo() {
       off.textContent = pct(nums.off, 2)
     }
     const exact = () => {
-      eeVal.textContent = brlSmart(p.comboEETable)
+      eeVal.textContent = brlSmart(eeInCombo)
       m1Val.textContent = brlSmart(p.table)
       without.textContent = brlSmart(target.without)
       save.textContent = brlSmart(p.table)
-      off.textContent = pct(p.comboDiscount, 2)
+      off.textContent = pct(comboDiscount, 2)
     }
 
     if (first || reducedMotion()) {

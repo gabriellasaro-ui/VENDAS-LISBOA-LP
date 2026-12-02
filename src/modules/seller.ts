@@ -5,8 +5,7 @@ import { store } from '../lib/store'
 const KEY = 'lisboa:seller'
 
 /**
- * Modo vendedor (Shift + V, ou ?vendedor na URL): revela os preços finais
- * e a negociação da Estruturação ou do combo, limitada a 30%.
+ * Modo vendedor (Shift + V, ou ?vendedor na URL): revela os dados internos.
  */
 export function initSeller() {
   let saved = false
@@ -21,13 +20,13 @@ export function initSeller() {
   window.addEventListener('keydown', (e) => {
     if (isTyping(e) || !e.shiftKey || e.key.toLowerCase() !== 'v') return
     const on = !store.get().seller
-    store.set({ seller: on, discount: on ? store.get().discount : 0 })
+    store.set({ seller: on })
   })
 
   store.on((s, prev) => {
     document.body.classList.toggle('is-seller', s.seller)
     if (s.seller === prev.seller) return
-    toast(s.seller ? 'Modo vendedor · preços e negociação visíveis' : 'Modo apresentação', s.seller)
+    toast(s.seller ? 'Modo vendedor ativo' : 'Modo apresentação', s.seller)
     try {
       sessionStorage.setItem(KEY, s.seller ? '1' : '0')
     } catch {

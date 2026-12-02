@@ -1,9 +1,6 @@
-// Valores da assessoria atualizados: preços mensais finais dos três planos.
-// A negociação de até 30% continua disponível para a Estruturação e o combo.
+// Preços finais da assessoria e da Estruturação Estratégica.
 
 export type PlanId = 1 | 2 | 3
-
-export const MAX_DISCOUNT = 0.3
 
 export interface Plan {
   id: PlanId
@@ -24,9 +21,6 @@ export interface Plan {
   training: string | null
   intel: string
   feeOnCapTable: number
-  comboEETable: number
-  comboEEFloor: number
-  comboDiscount: number
 }
 
 export const plans: Record<PlanId, Plan> = {
@@ -48,10 +42,7 @@ export const plans: Record<PlanId, Plan> = {
     social: null,
     training: null,
     intel: 'Relatório mensal',
-    feeOnCapTable: 31.5,
-    comboEETable: 26707.14,
-    comboEEFloor: 17750,
-    comboDiscount: 10.55
+    feeOnCapTable: 31.5
   },
   2: {
     id: 2,
@@ -71,10 +62,7 @@ export const plans: Record<PlanId, Plan> = {
     social: 'Linha editorial',
     training: 'Treinamento comercial',
     intel: 'Relatório mensal',
-    feeOnCapTable: 16.5,
-    comboEETable: 24907.14,
-    comboEEFloor: 15950,
-    comboDiscount: 16.58
+    feeOnCapTable: 16.5
   },
   3: {
     id: 3,
@@ -94,25 +82,21 @@ export const plans: Record<PlanId, Plan> = {
     social: '3 posts/semana',
     training: 'Comercial + IA',
     intel: 'Relatório + dashboard',
-    feeOnCapTable: 13.5,
-    comboEETable: 23107.14,
-    comboEEFloor: 14150,
-    comboDiscount: 22.61
+    feeOnCapTable: 13.5
   }
 }
 
 export const planList: Plan[] = [plans[1], plans[2], plans[3]]
 
 export const ee = {
-  table: 29857.14,
-  floor: 20900,
+  table: 20900,
   days: 30,
   deliverables: 23,
   meetings: 4
 }
 
-/** Entrada do combo (EE no combo + 1º mês) — igual em qualquer plano. */
-export const comboEntry = { table: 29857.14, floor: 20900 }
+/** Entrada do combo (EE com desconto + 1º mês) — igual em qualquer plano. */
+export const comboEntry = ee.table
 
 export interface Deliverable {
   label: string

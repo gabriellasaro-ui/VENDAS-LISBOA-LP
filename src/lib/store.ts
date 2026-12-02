@@ -7,8 +7,6 @@ export interface State {
   plan: PlanId
   path: Path
   mode: Mode
-  /** 0 – 0.30 · só aplicável no modo vendedor */
-  discount: number
   seller: boolean
   company: string
   sellerName: string
@@ -20,7 +18,6 @@ let state: State = {
   plan: 2,
   path: 'A',
   mode: 'combo',
-  discount: 0,
   seller: false,
   company: '',
   sellerName: ''

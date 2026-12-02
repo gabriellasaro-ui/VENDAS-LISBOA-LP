@@ -15,10 +15,6 @@ export function initProposal() {
   const planBtns = $$<HTMLButtonElement>('[data-prop-plan] button')
   const company = $<HTMLInputElement>('[data-prop-company]')
   const sellerName = $<HTMLInputElement>('[data-prop-seller]')
-  const disc = $<HTMLInputElement>('[data-disc]')
-  const discWrap = $('.disc')
-  const discVal = $('[data-disc-val]')
-  const discWarn = $('[data-disc-warn]')
 
   const tCo = $('[data-ticket-co]')
   const tLines = $('[data-ticket-lines]')
@@ -30,19 +26,15 @@ export function initProposal() {
   modeBtns.forEach((b) =>
     b.addEventListener('click', () => {
       const mode = b.dataset.mode as Mode
-      const patch: { mode: Mode; path?: Path; discount?: number } = { mode }
+      const patch: { mode: Mode; path?: Path } = { mode }
       if (mode === 'combo') patch.path = 'A'
-      if (mode === 'direct') {
-        patch.path = 'B'
-        patch.discount = 0
-      }
+      if (mode === 'direct') patch.path = 'B'
       store.set(patch)
     })
   )
   planBtns.forEach((b) => b.addEventListener('click', () => store.set({ plan: Number(b.dataset.plan) as PlanId })))
   company.addEventListener('input', () => store.set({ company: company.value.trim() }))
   sellerName.addEventListener('input', () => store.set({ sellerName: sellerName.value.trim() }))
-  disc.addEventListener('input', () => store.set({ discount: Number(disc.value) / 100 }))
 
   const totalObj = { v: 0 }
   let first = true
@@ -51,13 +43,6 @@ export function initProposal() {
     modeBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.mode === s.mode))
     planBtns.forEach((b) => b.classList.toggle('is-active', Number(b.dataset.plan) === s.plan))
     planSet.disabled = s.mode === 'ee'
-    discWrap.style.display = s.mode === 'direct' ? 'none' : ''
-
-    const pctNow = Math.round(s.discount * 100)
-    if (Number(disc.value) !== pctNow) disc.value = String(pctNow)
-    disc.style.setProperty('--d', String(pctNow / 30))
-    discVal.textContent = pctNow ? `−${pctNow}%` : '0%'
-    discWarn.classList.toggle('is-on', pctNow >= 30)
 
     const q = quote(s)
     if (s.company !== prev.company || first) tCo.textContent = s.company || 'Sua empresa'
